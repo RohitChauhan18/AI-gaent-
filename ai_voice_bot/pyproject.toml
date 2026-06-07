@@ -1,0 +1,20 @@
+[project]
+name = "ai-voice-bot"
+version = "0.1.0"
+description = "AI Calling Assistant / Voice Bot with Twilio and OpenAI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "twilio>=8.0.0",
+    "openai>=1.0.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.scripts]
+ai-voice-bot = "ai_voice_bot.app:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"

@@ -1,45 +1,36 @@
-# Code Review Agent
+# AI Agent Workspace
 
-A lightweight Python CLI for reviewing local code changes and files.
+This workspace contains two independent Python agent projects:
 
-## Features
+1. `code_review_agent`
+   - A CLI tool for reviewing local Python code and git diffs.
+   - Uses AST-based review rules and outputs structured findings.
 
-- Review changed files from a git diff
-- Review individual file paths or directories
-- Python-specific static review rules for readability, maintainability, and correctness
-- Structured output with categories and line references
+2. `ai_voice_bot`
+   - A voice calling assistant scaffold using Twilio and OpenAI.
+   - Uses FastAPI for webhooks and TwiML for call flow.
 
-## Install
+## Projects
 
-```bash
-python -m pip install -e .
-```
+### code_review_agent
+- Folder: `code_review_agent`
+- Run:
+  ```bash
+  cd code_review_agent
+  python -m pip install -e .
+  code-review-agent --path src/
+  ```
 
-## Usage
+### ai_voice_bot
+- Folder: `ai_voice_bot`
+- Run:
+  ```bash
+  cd ai_voice_bot
+  python -m pip install -e .
+  python -m uvicorn ai_voice_bot.app:app --reload
+  ```
 
-Review the current branch diff against `HEAD~1`:
+## Notes
 
-```bash
-code-review-agent --diff
-```
-
-Review a file or directory directly:
-
-```bash
-code-review-agent --path src/
-```
-
-Review a specific git base:
-
-```bash
-code-review-agent --diff --base main
-```
-
-## Extension
-
-The agent is intentionally small so you can extend it with:
-
-- GitHub PR integration
-- additional language rules
-- LLM-generated explanations
-- test coverage review
+- Each project is self-contained with its own `pyproject.toml` and README.
+- This structure is designed to show two distinct agent implementations.
