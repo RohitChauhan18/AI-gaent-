@@ -1,0 +1,16 @@
+[project]
+name = "code-review-agent"
+version = "0.1.0"
+description = "A CLI code review agent for local git diffs and files."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rich>=13.0.0"
+]
+
+[project.scripts]
+code-review-agent = "code_review_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0","wheel"]
+build-backend = "setuptools.build_meta"
